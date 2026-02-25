@@ -13,12 +13,14 @@ class _AddProdukState extends State<AddProduk> {
   final txtNama = TextEditingController();
   final txtHarga = TextEditingController();
   final txtStok = TextEditingController();
+  final txtDeskripsi = TextEditingController(); 
   final txtUrlFoto = TextEditingController();
   
   bool isLoading = false;
 
   Future simpan() async {
-    if (txtNama.text.isEmpty || txtHarga.text.isEmpty || txtStok.text.isEmpty || txtUrlFoto.text.isEmpty) {
+    if (txtNama.text.isEmpty || txtHarga.text.isEmpty || 
+        txtStok.text.isEmpty || txtDeskripsi.text.isEmpty || txtUrlFoto.text.isEmpty) {
       ScaffoldMessenger.of(context).showSnackBar(
         const SnackBar(content: Text("Lengkapi semua data!")),
       );
@@ -34,6 +36,7 @@ class _AddProdukState extends State<AddProduk> {
           "nama_produk": txtNama.text,
           "harga": txtHarga.text,
           "stok": txtStok.text,
+          "deskripsi": txtDeskripsi.text, 
           "foto": txtUrlFoto.text,
         },
       );
@@ -87,6 +90,20 @@ class _AddProdukState extends State<AddProduk> {
                   keyboardType: TextInputType.number
                 ),
                 const SizedBox(height: 15),
+                
+                
+                TextField(
+                  controller: txtDeskripsi, 
+                  maxLines: 3, 
+                  decoration: const InputDecoration(
+                    labelText: "Deskripsi Produk", 
+                    hintText: "Contoh: Bahan awet, warna tidak luntur...",
+                    border: OutlineInputBorder(),
+                    alignLabelWithHint: true,
+                  ),
+                ),
+                const SizedBox(height: 15),
+                
                 TextField(
                   controller: txtUrlFoto, 
                   decoration: const InputDecoration(
@@ -118,9 +135,7 @@ class _AddProdukState extends State<AddProduk> {
                           ),
                         ),
                 ),
-                
                 const SizedBox(height: 30),
-                
                 isLoading 
                   ? const CircularProgressIndicator()
                   : ElevatedButton(
