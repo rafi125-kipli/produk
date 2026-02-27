@@ -23,7 +23,11 @@ class DetailProduk extends StatelessWidget {
               height: 300,
               fit: BoxFit.cover,
               errorBuilder: (context, error, stackTrace) =>
-                   Container(height: 300, color: Colors.grey, child: const Icon(Icons.broken_image, size: 100)),
+                  Container(
+                    height: 300, 
+                    color: Colors.grey, 
+                    child: const Icon(Icons.broken_image, size: 100)
+                  ),
             ),
             Padding(
               padding: const EdgeInsets.all(20.0),
@@ -47,7 +51,6 @@ class DetailProduk extends StatelessWidget {
                     style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
                   ),
                   const SizedBox(height: 10),
-                  
                   Text(
                     produk.deskripsi,
                     style: const TextStyle(fontSize: 16, color: Colors.black87),
@@ -56,20 +59,6 @@ class DetailProduk extends StatelessWidget {
               ),
             ),
           ],
-        ),
-      ),
-      bottomNavigationBar: Padding(
-        padding: const EdgeInsets.all(10.0),
-        child: ElevatedButton.icon(
-          onPressed: () {
-          },
-          icon: const Icon(Icons.shopping_cart),
-          label: const Text("BELI SEKARANG"),
-          style: ElevatedButton.styleFrom(
-            backgroundColor: Colors.blue,
-            foregroundColor: Colors.white,
-            minimumSize: const Size.fromHeight(50),
-          ),
         ),
       ),
     );
